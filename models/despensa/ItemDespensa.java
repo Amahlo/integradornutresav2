@@ -46,11 +46,15 @@ public class ItemDespensa {
     @Column(name = "disponible", nullable = false)
     private Boolean disponible;
 
+    @Column(name = "id_producto", nullable = false)
+    private UUID idProducto;
+
     public ItemDespensa() {
     }
 
     public ItemDespensa(UUID id, String nombre, Double cantidad, UnidadMedida unidadMedida,
-            CategoriaItem categoria, LocalDate fechaIngreso, LocalDate fechaVencimiento, Boolean disponible) {
+            CategoriaItem categoria, LocalDate fechaIngreso, LocalDate fechaVencimiento,
+            Boolean disponible, UUID idProducto) {
         this.id = id;
         this.nombre = nombre;
         this.cantidad = cantidad;
@@ -59,6 +63,7 @@ public class ItemDespensa {
         this.fechaIngreso = fechaIngreso;
         this.fechaVencimiento = fechaVencimiento;
         this.disponible = disponible;
+        this.idProducto = idProducto;
     }
 
     public UUID getId() {
@@ -123,6 +128,14 @@ public class ItemDespensa {
 
     public void setDisponible(Boolean disponible) {
         this.disponible = disponible;
+    }
+
+    public UUID getIdProducto() {
+        return idProducto;
+    }
+
+    public void setIdProducto(UUID idProducto) {
+        this.idProducto = idProducto;
     }
 
 }
